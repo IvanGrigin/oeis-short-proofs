@@ -86,6 +86,15 @@ with a(−1) = 0 when n = 3. ∎
 
 The checks are sanity tests of the statements and of the algebra. The proofs above cover all n.
 
+## Lean
+
+Sections 2 and 3 are proved in Lean 4.36.0 with Mathlib (commit `fc4f59e`), in [lean/](lean), without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Section 1 (A013999) is **not** formalised: its proof uses Stanley's theorem on acyclic orientations, and Mathlib has neither chromatic polynomials nor acyclic orientations.
+
+- [A192347.lean](lean/A192347.lean), [A192346.lean](lean/A192346.lean). The polynomial p(n, x) is defined by a recurrence, and `p_spec` proves 2·p(n, x) = (x+d)^n + (x−d)^n in every commutative ring with d² = x + 2, which is the definition of the entry; the reduction x² → x + 1 is `Polynomial.modByMonic` by x² − x − 1 (`red`). `rec` is Barker's recurrence for n ≥ 5, and `gf` is his generating function in the form (1 − 2x − 6x² + 2x³ + x⁴)·Σ_{n≥1} a(n)xⁿ = numerator, an identity of formal power series over ℤ.
+- [A132364.lean](lean/A132364.lean). a(n) is the coefficient of xⁿ in the inverse of 1 − x²c(x), with c Mathlib's `catalanSeries`; `mathar` is the recurrence for all n ≥ 4.
+
+The comments in the files cite `PROOFS.md` §2 and §3; these are Sections 2 and 3 of this text. Each file was compiled twice in the same pinned environment (`lake env lean < file>`), by its author (a Claude Opus 5.5 instance) and independently; a from-scratch `lake build` of this folder has not been run.
+
 ## Credits and scope
 
 The conjectures are due to Martin Rubey, Colin Barker and R. J. Mathar, and the formulas quoted from the entries to Emanuele Munarini, Vladeta Jovovic and Philippe Deléham. Prepared with AI assistance (Anthropic Claude). The proofs are routine and may well be known to specialists; the entries did not record them on 26 November 2026. Not refereed.
