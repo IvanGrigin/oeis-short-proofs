@@ -88,12 +88,14 @@ The checks are sanity tests of the statements and of the algebra. The proofs abo
 
 ## Lean
 
-Sections 2 and 3 are proved in Lean 4.36.0 with Mathlib (commit `fc4f59e`), in [lean/](lean), without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Section 1 (A013999) is **not** formalised: its proof uses Stanley's theorem on acyclic orientations, and Mathlib has neither chromatic polynomials nor acyclic orientations.
+All three sections are proved in Lean 4.36.0 with Mathlib (commit `fc4f59e`), in [lean/](lean), without `sorry` and with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The file for Section 1 was added on 28 November 2026.
+
+- [A013999.lean](lean/A013999.lean). An orientation of a graph is a set of arcs giving every edge exactly one direction; it is acyclic if the arc relation has no cycle (`IsOrient`, `Acyc`), and `numAcyclicOrientations` counts them. `numAO_pathCompl` is the Theorem of Section 1 for the graph `(SimpleGraph.pathGraph m)ᶜ`, and `oeis_A013999` states it as numAcyclicOrientations = A013999(n) for m = n + 1, where, as in Section 1, A013999 is taken in the form of Munarini's formula recorded in the entry (`A013999_data` checks the first ten terms). The formal proof does not use Stanley's theorem or chromatic polynomials: for any graph it proves an inclusion–exclusion recursion over the set of sources of an acyclic orientation (`AO_rec`), and then shows that the signed count of matchings of the path satisfies the same recursion.
 
 - [A192347.lean](lean/A192347.lean), [A192346.lean](lean/A192346.lean). The polynomial p(n, x) is defined by a recurrence, and `p_spec` proves 2·p(n, x) = (x+d)^n + (x−d)^n in every commutative ring with d² = x + 2, which is the definition of the entry; the reduction x² → x + 1 is `Polynomial.modByMonic` by x² − x − 1 (`red`). `rec` is Barker's recurrence for n ≥ 5, and `gf` is his generating function in the form (1 − 2x − 6x² + 2x³ + x⁴)·Σ_{n≥1} a(n)xⁿ = numerator, an identity of formal power series over ℤ.
 - [A132364.lean](lean/A132364.lean). a(n) is the coefficient of xⁿ in the inverse of 1 − x²c(x), with c Mathlib's `catalanSeries`; `mathar` is the recurrence for all n ≥ 4.
 
-The comments in the files cite `PROOFS.md` §2 and §3; these are Sections 2 and 3 of this text. Each file was compiled twice in the same pinned environment (`lake env lean < file>`), by its author (a Claude Opus 5.5 instance) and independently; a from-scratch `lake build` of this folder has not been run.
+The comments in the files cite `PROOFS.md` §1, §2 and §3; these are Sections 1, 2 and 3 of this text. Each file was compiled twice in the same pinned environment (`lake env lean < file>`), by its author (a Claude Opus 5.5 instance; two different instances wrote the files) and independently; a from-scratch `lake build` of this folder has not been run.
 
 ## Credits and scope
 

@@ -9,4 +9,4 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "OeisShort"
-roots = ["A192347", "A192346", "A132364"]
+roots = ["A013999", "A192347", "A192346", "A132364"]
